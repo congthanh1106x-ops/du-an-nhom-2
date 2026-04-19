@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MỘT KHOA CNTT CÓ LIÊN KẾT NƯỚC NGOÀI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fc; --surface:#ffffff; --surface-2:#eef2ff; --text:#101828;
+      --muted:#667085; --line:#e5e7ef; --shadow:0 18px 50px rgba(16,24,40,.10);
+      --radius:22px; --blue:#2845d7; --indigo:#4338ca; --cyan:#0891b2;
+      --green:#15803d; --orange:#ea580c; --pink:#db2777; --gold:#eab308;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:'Inter', sans-serif;
+      background: radial-gradient(circle at top left, rgba(67,56,202,.07), transparent 30%),
+                  radial-gradient(circle at top right, rgba(8,145,178,.08), transparent 24%), var(--bg);
+      color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%; display:block; border-radius: 15px; margin-bottom: 15px; border: 1px solid var(--line); object-fit: cover;}
+    a{color:inherit; text-decoration:none}
+    h1,h2,h3,h4{margin:0; line-height:1.15}
+    ul{margin:0; padding-left:1.1rem}
+    li{margin:.35rem 0}
+    .container{width:min(1140px, calc(100% - 2rem)); margin:0 auto}
+    .page-top{position:fixed; inset:0 auto auto 0; width:0; height:4px; z-index:9999; background:linear-gradient(90deg, var(--pink), var(--gold), var(--cyan))}
+    .navbar{position:sticky; top:0; z-index:1000; backdrop-filter:blur(18px); background:rgba(255,255,255,.82); border-bottom:1px solid rgba(229,231,239,.9)}
+    .nav-inner{width:min(1140px, calc(100% - 2rem)); margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:.95rem 0}
+    .brand{display:flex; align-items:center; gap:.8rem; font-weight:900}
+    .brand-mark{width:42px; height:42px; border-radius:14px; display:grid; place-items:center; color:#fff; background:linear-gradient(135deg, var(--indigo), var(--blue)); box-shadow:0 12px 26px rgba(67,56,202,.28)}
+    .brand small{display:block; color:var(--muted); font-weight:700; font-size:.78rem}
+    .nav-links{display:flex; align-items:center; gap:.35rem; list-style:none; padding:0; margin:0}
+    .nav-links a{padding:.72rem 1rem; border-radius:999px; font-weight:700; font-size:.92rem; color:#344054; transition:.22s ease}
+    .nav-links a:hover{background:rgba(67,56,202,.08); color:var(--indigo)}
+    .nav-links a.active{background:linear-gradient(135deg, var(--indigo), var(--blue)); color:#fff}
+    .hero{position:relative; min-height:calc(100vh - 78px); display:flex; align-items:center; overflow:hidden; color:#fff; isolation:isolate}
+    .hero .bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; filter: brightness(0.4);}
+    .hero-shell{padding:4.5rem 0 5rem; width:100%}
+    .hero-card{width:min(760px, 100%); padding:2.5rem; border-radius:28px; background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06)); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(16px)}
+    .hero h1{margin-top:1.2rem; font-size:clamp(2.6rem, 7vw, 5rem); font-weight:900}
+    .hero h1 .accent{background:linear-gradient(135deg, #fff, #fde68a, #f0abfc); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:.95rem 1.6rem; border-radius:999px; font-weight:800; transition:.22s ease; cursor:pointer}
+    .btn-primary{background:#f8fafc; color:#0f172a; box-shadow:0 12px 28px rgba(0,0,0,.15)}
+    .stats{margin-top:-3.5rem; position:relative; z-index:2; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:1.2rem}
+    .stat{background:rgba(255,255,255,.88); border:1px solid var(--line); border-radius:22px; padding:1.2rem 1.4rem; box-shadow:var(--shadow); backdrop-filter:blur(10px)}
+    .stat .num{font-size:1.65rem; font-weight:900; color:var(--indigo)}
+    section.block{padding:5.5rem 0; scroll-margin-top:88px}
+    .title-wrap{position:relative; overflow:hidden; padding:1.4rem 1.6rem; border-radius:26px; margin-bottom:1.8rem; box-shadow:0 16px 36px rgba(16,24,40,.10)}
+    .title-wrap h2{position:relative; z-index:1; font-size:clamp(1.6rem, 3vw, 2.3rem); font-weight:900; color:#fff}
+    .title-uet{background:linear-gradient(135deg, #283593, #1e88e5)}
+    .title-se{background:linear-gradient(135deg, #7c3aed, #db2777)}
+    .title-gtvt{background:linear-gradient(135deg, #0f766e, #15803d)}
+    .title-report{background:linear-gradient(135deg, #b45309, #ea580c)}
+    .grid{display:grid; gap:1.4rem}
+    .grid-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
+    .card{background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:24px; box-shadow:var(--shadow); padding:1.6rem; transition:.3s ease}
+    .reveal{opacity:0; transform:translateY(24px); transition: .8s cubic-bezier(0.22, 1, 0.36, 1)}
+    .reveal.show{opacity:1; transform:none}
+    .footer{margin-top:2rem; padding:4rem 0 3rem; background:#0f172a; color:#fff}
+    @media (max-width: 760px){
+      .stats, .grid-2{grid-template-columns:1fr}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="page-top" id="pageTop"></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <div class="brand-mark">IT</div>
+        <div><span>Hướng nghiệp CNTT</span><small>UIT • Nhóm 2</small></div>
+      </a>
+      <ul class="nav-links">
+        <li><a class="active" href="#top">Trang chủ</a></li>
+        <li><a href="#uit">Giới thiệu UIT</a></li>
+        <li><a href="#bank">Ngân hàng số</a></li>
+        <li><a href="#report">Tự đánh giá</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <img class="bg" src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&q=80&w=2066">
+    <div class="container hero-shell">
+      <div class="hero-card reveal show">
+        <h1>MỘT KHOA CNTT <br><span class="accent">CÓ LIÊN KẾT NƯỚC NGOÀI</span></h1>
+        <p>Tìm hiểu chi tiết về Trường Đại học Công nghệ Thông tin (UIT) và sự chuyển đổi số mạnh mẽ trong ngành Ngân hàng.</p>
+        <a class="btn btn-primary" href="#uit">Khám phá nội dung</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat reveal"><div class="num">UIT</div><div class="label">ĐH Công nghệ Thông tin</div></div>
+      <div class="stat reveal"><div class="num">TOP 1</div><div class="label">AI & An ninh mạng</div></div>
+      <div class="stat reveal"><div class="num">25-27+</div><div class="label">Điểm chuẩn dự kiến</div></div>
+      <div class="stat reveal"><div class="num">100%</div><div class="label">Cơ hội việc làm toàn cầu</div></div>
+    </div>
+  </div>
+
+  <section id="uit" class="block">
+    <div class="container">
+      <div class="title-wrap title-uet">
+        <h2>1. Giới thiệu khái quát về UIT</h2>
+        <p>Trường Đại học Công nghệ Thông tin (UIT) - ĐHQG TP.HCM.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <img src="https://www.eugloh.eu/fileadmin/_processed_/0/c/csm_UiT-The-Arctic-University-of-Norway2_a54e515397.jpg" alt="UIT Campus" style="height: 220px; width: 100%; object-fit: cover;">
+          <h3>Lịch sử & Sứ mệnh</h3>
+          <p>Thành lập ngày 08/06/2006, UIT là trường công lập chuyên đào tạo sâu về CNTT và truyền thông hàng đầu Việt Nam. Sinh viên trường thường xuyên đạt giải cao trong các cuộc thi lập trình quốc tế như ICPC.</p>
+        </div>
+        <div class="card reveal">
+          <img src="https://www.uit.edu.vn/strapi/uploads/50b826762164913ac875_347d3cead4.jpg" alt="Phòng thí nghiệm" style="height: 220px; width: 100%; object-fit: cover;">
+          <h3>Tình hình & Cơ sở vật chất</h3>
+          <p>Trường sở hữu phòng thí nghiệm và trung tâm dữ liệu hiện đại. Đội ngũ giảng viên trình độ cao, phần lớn được đào tạo tại nước ngoài. Các chương trình đào tạo đạt chuẩn quốc tế AUN-QA.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top: 1.5rem;">
+        <div class="card reveal">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2070" alt="Lĩnh vực đào tạo" style="height: 200px; width: 100%; object-fit: cover;">
+          <h3>Lĩnh vực "Máy tính và CNTT"</h3>
+          <p>Lĩnh vực trọng điểm bao gồm các ngành: Khoa học máy tính, Kỹ thuật phần mềm, An toàn thông tin, Khoa học dữ liệu, Trí tuệ nhân tạo, Thương mại điện tử....</p>
+        </div>
+        <div class="card reveal">
+          <img src="https://www.uit.edu.vn/strapi/uploads/454653977_788249480174933_5250583719249167889_n_382bb1f463.jpg" alt="Liên kết quốc tế" style="height: 200px; width: 100%; object-fit: cover;">
+          <h3>Chương trình Liên kết Quốc tế</h3>
+          <ul>
+            <li>Giảng dạy 100% bằng tiếng Anh theo chuẩn quốc tế.</li>
+            <li>Tiếp cận giáo trình và phương pháp học hiện đại từ nước ngoài.</li>
+            <li>Cơ hội nhận bằng cấp quốc tế và làm việc toàn cầu.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bank" class="block" style="background:var(--surface-2)">
+    <div class="container">
+      <div class="title-wrap title-gtvt">
+        <h2>2. Ứng dụng CNTT trong Ngân hàng</h2>
+        <p>Sự giao thoa giữa Tài chính và Công nghệ đỉnh cao.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=2070" alt="Digital Banking" style="height: 220px; width: 100%; object-fit: cover;">
+          <h3>Lịch sử & Sự chuyển dịch số</h3>
+          <p>Bắt đầu từ cuối thế kỷ 20 với việc lưu trữ dữ liệu cơ bản, ngành ngân hàng đã tiến hóa qua thời kỳ Internet Banking. Hiện nay, các công nghệ AI, Big Data, Cloud Computing và Blockchain đang được ứng dụng rộng rãi.</p>
+          <ul style="margin-top:1rem">
+            <li>Ví điện tử, thanh toán QR Code.</li>
+            <li>AI Chatbot chăm sóc khách hàng 24/7.</li>
+            <li>Bảo mật sinh trắc học và mã OTP.</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 15px;">
+            <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" 
+              src="https://www.youtube.com/embed/5AMFo82CPIs?si=OM17MMMjQ207TwBm" allowfullscreen></iframe>
+          </div>
+          <h3 style="margin-top:1rem">Video: Xu thế Ngân hàng số</h3>
+          <p>Khám phá cách công nghệ thay đổi trải nghiệm người dùng trong tài chính hiện đại.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:1.5rem;">
+        <div class="card reveal">
+          <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&q=80&w=2070" alt="IT Specialist" style="height: 200px; width: 100%; object-fit: cover;">
+          <h3>Công việc của Chuyên viên IT</h3>
+          <p>Đảm nhận các vị trí: Phát triển phần mềm, Quản trị hệ thống, An ninh mạng và triển khai công nghệ mới.</p>
+          <p><strong>Yêu cầu:</strong> Thành thạo ngôn ngữ lập trình như Java, Python, SQL và tư duy logic sắc bén.</p>
+        </div>
+        <div class="card reveal">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2069" alt="Cơ hội nghề nghiệp" style="height: 200px; width: 100%; object-fit: cover;">
+          <h3>Cơ hội & Đãi ngộ</h3>
+          <p>Nhu cầu nhân lực cực cao do các ngân hàng đẩy mạnh chuyển đổi số. Mức lương khởi điểm khá cao, môi trường làm việc hiện đại cùng cơ hội thăng tiến quốc tế.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="report" class="block">
+    <div class="container">
+      <div class="title-wrap title-report">
+  <section id="report" class="block alt">
+    <div class="container">
+      <div class="title-wrap title-report" data-watermark="REPORT">
+   <h2>3. Tự đánh giá & Kết luận</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <img src="https://agcdn-1d97e.kxcdn.com/wp-content/uploads/2017/02/alphagamma-teamwork-3-steps-to-build-a-strong-team-entrepreneurship.jpg" alt="Kết quả nhóm" style="height: 220px; width: 100%; object-fit: cover;">
+          <h3>Kết quả thực hiện</h3>
+          <p>Nhóm đã thu thập đầy đủ thông tin cập nhật giai đoạn 2025-2026 về UIT và lĩnh vực Ngân hàng số. Phân tích rõ nét sự khác biệt của chương trình liên kết quốc tế.</p>
+        </div>
+        <div class="card reveal">
+          <img src="https://www.cybozu.vn/wp-content/uploads/2020/04/teamwork.jpg" alt="Hợp tác" style="height: 220px; width: 100%; object-fit: cover;">
+          <h3>Hợp tác nhóm</h3>
+          <p>Nhóm làm việc trách nhiệm, phân công khoa học dựa trên sở trường của 5 thành viên. Tuy nhiên, vẫn cần cải thiện khả năng tiếp cận thực tế thông qua phỏng vấn chuyên gia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem;">
+        <div>
+          <div style="font-weight:900; font-size:1.6rem; margin-bottom:1rem">NHÓM 2 • K29 HOÁ</div>
+          <p style="opacity:.6;">Dự án hướng nghiệp CNTT - Trường Chuyên Sơn La.</p>
+          <p style="opacity:.6; font-size: 0.9rem; margin-top: 10px;">Thành viên: Công Thành, Vy Linh, Hà Vy, Hoàng Anh, Uyên Nhi.</p>
+        </div>
+        <div>
+          <h4 style="margin-bottom:1rem">Thông tin liên hệ</h4>
+          <ul style="list-style:none; padding:0">
+            <li>Số điện thoại: 036.383.5491</li>
+            <li>Gmail: congthanh1106x@gmail.com</li>
+            <li>Nguồn: uit.edu.vn | vnu.edu.vn</li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:3rem; opacity:.5; padding-top:2rem; border-top:1px solid rgba(255,255,255,.1)">
+        © 2026 Nội dung dựa trên tài liệu học tập của Nhóm 2.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = Array.from(document.querySelectorAll('.reveal'));
+    const progress = document.getElementById('pageTop');
+    window.addEventListener('scroll', () => {
+      const scrolled = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight)) * 100;
+      progress.style.width = `${scrolled}%`;
+      reveals.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight * 0.85) el.classList.add('show'); });
+    });
+    window.dispatchEvent(new Event('scroll'));
+  </script>
+</body>
+</html>
